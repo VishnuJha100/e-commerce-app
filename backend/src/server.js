@@ -15,26 +15,42 @@ const FREE_DELIVERY_THRESHOLD = 5000;
 // Initialize data store on boot
 loadStore();
 
+function normalizeOrigin(value) {
+  return String(value || '').trim().replace(/\/+$/, '').toLowerCase();
+}
+
 const allowedOrigins = (process.env.CLIENT_URL || '')
   .split(',')
-  .map((o) => o.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow non-browser clients (curl, health checks, cron jobs)
+    if (!origin) return callback(null, true);
+
+    const normalized = normalizeOrigin(origin);
+    if (
+      allowedOrigins.length === 0 ||
+      allowedOrigins.includes('*') ||
+      allowedOrigins.includes(normalized) ||
+      normalized.startsWith('http://localhost:') ||
+      normalized.startsWith('http://127.0.0.1:')
+    ) {
+      return callback(null, true);
+    }
+
+    console.warn(`CORS blocked origin: "${origin}". Configured CLIENT_URL origins:`, allowedOrigins);
+    return callback(null, false);
+  },
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: false
+};
+
 app.use(helmet({ crossOriginResourcePolicy: false }));
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow non-browser clients (curl, health checks) and local dev
-      if (!origin) return callback(null, true);
-      if (allowedOrigins.length === 0) return callback(null, true);
-      if (allowedOrigins.includes(origin) || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
-        return callback(null, true);
-      }
-      return callback(null, false);
-    },
-    credentials: true
-  })
-);
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '1mb' }));
 
 function sanitizeUser(user) {
