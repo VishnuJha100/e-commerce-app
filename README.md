@@ -17,6 +17,7 @@ A complete full-stack electronics e-commerce storefront (**React + Vite + Tailwi
 - Express REST API with `helmet`, configurable `cors`, `bcryptjs` password hashing, and **JWT authentication**
 - Persistent JSON file store (`backend/data/store.json`) with automatic seeding — zero external database required to run locally
 - Full route suite:
+  - `GET /ping` & `GET /api/ping` (also `HEAD /ping`) — ultra-lightweight keep-alive endpoint (`200 pong`, zero DB/store work)
   - `GET /api/health`
   - `GET /api/products` (search, category, type, sort, bestSeller filters) & `GET /api/products/:id`
   - `POST /api/products/:id/reviews` (authenticated)
@@ -57,6 +58,15 @@ Vite automatically proxies `/api` requests to `http://localhost:4000` in develop
 
 ### 3. Lock CORS
 In Render → Environment, set `CLIENT_URL` to your deployed frontend URL (comma-separated if multiple).
+
+### 4. Keep Backend Awake (Optional)
+Free Render services spin down after 15 minutes of inactivity. Point a free external cron monitor (e.g., [cron-job.org](https://cron-job.org) or [UptimeRobot](https://uptimerobot.com)) at:
+
+```text
+https://techbox-backend.onrender.com/ping
+```
+
+Schedule a `GET` or `HEAD` request every **10–14 minutes**. The `/ping` route returns `200 OK` (`pong`) with `Cache-Control: no-store` and skips all database/store work.
 
 > **Note:** On Render's free tier, local disk storage resets on cold restarts, so demo/new data re-seeds automatically to the clean initial catalog on restart. For persistent production orders across restarts, connect a free database such as MongoDB Atlas or Neon Postgres.
 

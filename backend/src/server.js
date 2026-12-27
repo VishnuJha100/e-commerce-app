@@ -65,11 +65,25 @@ function calculateTotals(items) {
   return { subtotal, deliveryFee, totalAmount: subtotal + deliveryFee };
 }
 
+// Ultra-lightweight keep-alive endpoints for external cron jobs (e.g. cron-job.org, UptimeRobot)
+function handlePing(_req, res) {
+  res.set('Cache-Control', 'no-store');
+  res.status(200).type('text/plain').send('pong');
+}
+app.get('/ping', handlePing);
+app.head('/ping', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.sendStatus(200);
+});
+app.get('/api/ping', handlePing);
+
 // Health check
 app.get('/api/health', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
   res.json({
     status: 'ok',
     service: 'techbox-backend',
+    uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString()
   });
 });
