@@ -1,41 +1,40 @@
-import React from 'react'
-import { assets } from '../assets/assets'
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { assets } from '../assets/assets';
 
 const Footer = () => {
   return (
-    <div>
-      <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-40 text-sm'>
+    <footer className="mt-24 border-t border-neutral-200 pt-12">
+      <div className="flex flex-col sm:grid grid-cols-[2.5fr_1fr_1fr] gap-10 pb-10 text-sm">
         <div>
-            <img src={assets.logo} className='mb-5 w-32' alt="" />
-            <p className='w-full md:w-2/3 text-gray-600'>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorum reprehenderit voluptas dolore labore voluptatum possimus deleniti sed consectetur ex, molestias omnis a suscipit qui assumenda! Quas voluptatem exercitationem rerum, alias iusto natus maiores animi accusantium reiciendis cupiditate atque odio nulla, architecto minima facilis earum voluptatum?
-            </p>
+          <img src={assets.logo} className="mb-4 w-32 object-contain" alt="TechBox" />
+          <p className="w-full md:w-3/4 text-neutral-500 leading-relaxed">
+            TechBox is your curated destination for high-refresh gaming laptops, tactile mechanical keyboards, and precision mice—backed by transparent pricing and dependable customer support.
+          </p>
         </div>
         <div>
-            <p className='text-xl font-medium mb-5'>
-                COMPANY
-            </p>
-            <ul className='flex flex-col gap-1 text-gray-600'>
-                <li>Home</li>
-                <li>About us</li>
-                <li>Delivery</li>
-                <li>Privacy policy</li>
-            </ul>
+          <p className="text-sm font-bold tracking-wider text-neutral-900 mb-4">COMPANY</p>
+          <ul className="flex flex-col gap-2 text-neutral-500">
+            <li><Link to="/" className="hover:text-black transition-colors">Home</Link></li>
+            <li><Link to="/collection" className="hover:text-black transition-colors">Collection</Link></li>
+            <li><Link to="/about" className="hover:text-black transition-colors">About Us</Link></li>
+            <li><Link to="/contact" className="hover:text-black transition-colors">Contact</Link></li>
+          </ul>
         </div>
         <div>
-            <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
-            <ul className='flex flex-col gap-1 text-gray-600'>
-                <li>+91-12-3456-7890</li>
-                <li>contact@techbox.com</li>
-            </ul>
+          <p className="text-sm font-bold tracking-wider text-neutral-900 mb-4">GET IN TOUCH</p>
+          <ul className="flex flex-col gap-2 text-neutral-500">
+            <li>+91-80-4567-8910</li>
+            <li>support@techbox.store</li>
+            <li>Bengaluru, India</li>
+          </ul>
         </div>
       </div>
-      <div>
-            <hr />
-            <p className='py-5 text-sm text-center'>Copyright 2024@ TechBox.com - All Rights Reserved.</p>
+      <div className="border-t border-neutral-200 py-5 text-xs text-center text-neutral-500">
+        © {new Date().getFullYear()} TechBox. All rights reserved.
       </div>
-    </div>
-  )
-}
+    </footer>
+  );
+};
 
-export default Footer
+export default Footer;
